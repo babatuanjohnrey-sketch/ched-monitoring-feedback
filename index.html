@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Rate Our System · CeC CHED Requirements Monitoring</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{font-family:Poppins,system-ui,sans-serif;background:#eef2f9;color:#13254a;min-height:100vh;-webkit-font-smoothing:antialiased}
+.hero{background:linear-gradient(120deg,#1c43a0 0%,#16367f 55%,#0f2a68 100%);padding:28px 16px 92px;text-align:center;color:#fff}
+.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:18px;background:#1a3c8f;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden}
+.logo img{width:100%;height:100%;object-fit:cover}
+.hero h1{font-size:24px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
+.hero h1 span{color:#22d3ee}
+.hero p{font-size:13px;opacity:.92;margin-top:6px}
+.card{width:min(440px,calc(100% - 28px));margin:-70px auto 0;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(19,37,74,.10);padding:20px 18px 18px}
+label,.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 7px}
+label small,.lbl small{font-weight:400;color:#6a7a99;font-size:11px}
+.f{margin-bottom:16px}
+input,textarea{width:100%;font:inherit;font-size:16px;color:#13254a;background:#f7f9fd;border:1px solid #d5ddec;border-radius:9px;padding:11px 12px;outline:none;transition:border .15s,box-shadow .15s}
+input::placeholder,textarea::placeholder{color:#8b97b0}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus{border-color:#14a8c8;box-shadow:0 0 0 3px rgba(20,168,200,.18);background:#fff}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.chip{font:inherit;font-size:14px;padding:11px 8px;border:1px solid #d5ddec;background:#fff;color:#13254a;border-radius:9px;cursor:pointer;transition:all .15s}
+.chip:hover{border-color:#14a8c8}
+.chip[aria-pressed=true]{background:#e6f7fb;border-color:#14a8c8;color:#0b7f99;font-weight:600}
+.err{color:#d02c2c;font-size:12px;margin-top:6px;display:none}
+.err.on{display:block}
+.stars{display:flex;justify-content:space-around;padding:4px 4px 0}
+.star{background:none;border:0;cursor:pointer;padding:6px;line-height:0}
+.star svg{width:30px;height:30px;fill:#cdd6e6;transition:transform .12s,fill .12s}
+.star.on svg{fill:#fbbf24}
+.star:hover svg{transform:scale(1.12)}
+.rate{text-align:center;font-size:12px;color:#6a7a99;margin-top:4px;min-height:18px}
+button.send{width:100%;font:inherit;font-weight:700;font-size:15px;color:#fff;background:#14a8c8;border:0;border-radius:10px;padding:14px;cursor:pointer;transition:background .15s}
+button.send:hover{background:#0f95b3}
+button.send:disabled{opacity:.6;cursor:default}
+.foot{text-align:center;font-size:11px;color:#6a7a99;margin:18px 12px 28px}
+.done{text-align:center;padding:18px 6px 8px;display:none}
+.done .tick{width:62px;height:62px;border-radius:50%;background:#e6f7fb;display:grid;place-items:center;margin:0 auto 14px}
+.done h2{font-size:20px;margin-bottom:6px}
+.done p{font-size:14px;color:#4a5b7d;margin-bottom:18px}
+.focus:focus-visible{outline:3px solid #14a8c8;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="logo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.3 12.2l2.6 2.6 4.9-5.2"/></svg></div>
+  <h1>CeC CHED <span>Monitoring</span></h1>
+  <p>Thank you for trying our system! Tell us what you think.</p>
+</header>
+
+<main class="card">
+  <form id="fb" novalidate>
+    <div class="f">
+      <label for="name">Name <small>(optional)</small></label>
+      <input id="name" autocomplete="name" placeholder="Your name" maxlength="100">
+    </div>
+
+    <div class="f">
+      <span class="lbl">I am a...</span>
+      <div class="chips" role="group" aria-label="I am a">
+        <button type="button" class="chip" aria-pressed="false">Student</button>
+        <button type="button" class="chip" aria-pressed="false">Teacher</button>
+        <button type="button" class="chip" aria-pressed="false">Visitor</button>
+        <button type="button" class="chip" aria-pressed="false">Other</button>
+      </div>
+      <div class="err" id="roleErr">Please choose one.</div>
+    </div>
+
+    <div class="f">
+      <span class="lbl">How would you rate our system?</span>
+      <div class="stars" role="radiogroup" aria-label="Rating"></div>
+      <div class="rate" id="rateTxt">Tap a star</div>
+      <div class="err" id="rateErr" style="text-align:center">Please give a rating.</div>
+    </div>
+
+    <div class="f">
+      <label for="liked">What did you like about our system?</label>
+      <textarea id="liked" placeholder="e.g. Seeing which requirements are complied was easy" maxlength="1500"></textarea>
+    </div>
+
+    <div class="f">
+      <label for="sugg">Suggestions to make it better</label>
+      <textarea id="sugg" placeholder="Anything we can improve" maxlength="1500"></textarea>
+    </div>
+
+    <div class="f">
+      <label for="email">Email <small>(optional, if you want a reply)</small></label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="150">
+      <div class="err" id="mailErr">Please enter a valid email, or leave it blank.</div>
+    </div>
+
+    <button class="send" id="send" type="submit">Send Feedback</button>
+    <div class="err" id="sendErr" style="text-align:center">Something went wrong. Check your internet and try again.</div>
+  </form>
+
+  <div class="done" id="done">
+    <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14a8c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h2>Thank you!</h2>
+    <p>Your feedback helps Team JRNexis make our system even better.</p>
+    <button class="send" id="again" type="button">Send another response</button>
+  </div>
+</main>
+
+<p class="foot">CHED Requirements Monitoring · Team JRNexis · Cristal e-College · Computer Studies</p>
+
+<script>
+{
+  const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSciT_hAinuends8jWX2hCjUQENcyTNmNfLUUJJGwJv6F4zEng/formResponse';
+  const words = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  const starPath = 'M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z';
+  const starsBox = document.querySelector('.stars');
+  let rating = 0, role = '';
+
+  starsBox.innerHTML = [1,2,3,4,5].map(n =>
+    '<button type="button" class="star focus" role="radio" aria-checked="false" aria-label="' + n + ' star' + (n>1?'s':'') + '" data-n="' + n + '"><svg viewBox="0 0 24 24"><path d="' + starPath + '"/></svg></button>'
+  ).join('');
+  const stars = [...starsBox.children];
+  const paint = n => stars.forEach((s,i) => { s.classList.toggle('on', i < n); s.setAttribute('aria-checked', i+1 === rating); });
+  stars.forEach(s => {
+    s.addEventListener('click', () => {
+      rating = +s.dataset.n; paint(rating);
+      document.getElementById('rateTxt').textContent = rating + ' / 5 · ' + words[rating];
+      document.getElementById('rateErr').classList.remove('on');
+    });
+    s.addEventListener('mouseenter', () => paint(+s.dataset.n));
+  });
+  starsBox.addEventListener('mouseleave', () => paint(rating));
+
+  const chips = [...document.querySelectorAll('.chip')];
+  chips.forEach(c => c.addEventListener('click', () => {
+    role = c.textContent;
+    chips.forEach(x => x.setAttribute('aria-pressed', x === c));
+    document.getElementById('roleErr').classList.remove('on');
+  }));
+
+  const $ = id => document.getElementById(id);
+  const form = $('fb'), send = $('send');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const email = $('email').value.trim();
+    const okMail = !email || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    $('roleErr').classList.toggle('on', !role);
+    $('rateErr').classList.toggle('on', !rating);
+    $('mailErr').classList.toggle('on', !okMail);
+    $('sendErr').classList.remove('on');
+    if (!role || !rating || !okMail) return;
+
+    send.disabled = true; send.textContent = 'Sending…';
+    const body = new URLSearchParams();
+    body.append('entry.1490920797', $('name').value.trim());
+    body.append('entry.935171600', role);
+    body.append('entry.1968774747', String(rating));
+    body.append('entry.1470219536', $('liked').value.trim());
+    body.append('entry.1334719452', $('sugg').value.trim());
+    if (email) body.append('entry.1215127952', email);
+    fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
+      .then(() => { form.style.display = 'none'; $('done').style.display = 'block'; window.scrollTo(0, 0); })
+      .catch(() => { send.disabled = false; send.textContent = 'Send Feedback'; $('sendErr').classList.add('on'); });
+  });
+
+  $('again').addEventListener('click', () => {
+    form.reset(); rating = 0; role = ''; paint(0);
+    chips.forEach(x => x.setAttribute('aria-pressed', 'false'));
+    $('rateTxt').textContent = 'Tap a star';
+    send.disabled = false; send.textContent = 'Send Feedback';
+    $('done').style.display = 'none'; form.style.display = 'block';
+  });
+}
+</script>
+</body>
+</html>
