@@ -1,119 +1,200 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta charset="utf-8">
-<title>Rate Our System · CeC CHED Requirements Monitoring</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rate Our System · CHED Requirements Monitoring</title>
+<meta name="theme-color" content="#2563eb">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Montserrat:wght@800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box;margin:0}
-body{font-family:Poppins,system-ui,sans-serif;background:#eef2f9;color:#13254a;min-height:100vh;-webkit-font-smoothing:antialiased}
-.hero{background:linear-gradient(120deg,#1c43a0 0%,#16367f 55%,#0f2a68 100%);padding:28px 16px 92px;text-align:center;color:#fff}
-.logo{width:68px;height:68px;margin:0 auto 12px;border-radius:18px;background:#1a3c8f;box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 0 0 1px rgba(255,255,255,.08);display:grid;place-items:center;overflow:hidden}
-.logo img{width:100%;height:100%;object-fit:cover}
-.hero h1{font-size:24px;font-weight:700;letter-spacing:-.2px;line-height:1.2}
-.hero h1 span{color:#22d3ee}
-.hero p{font-size:13px;opacity:.92;margin-top:6px}
-.card{width:min(440px,calc(100% - 28px));margin:-70px auto 0;background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(19,37,74,.10);padding:20px 18px 18px}
-label,.lbl{display:block;font-size:13px;font-weight:600;margin:0 0 7px}
-label small,.lbl small{font-weight:400;color:#6a7a99;font-size:11px}
-.f{margin-bottom:16px}
-input,textarea{width:100%;font:inherit;font-size:16px;color:#13254a;background:#f7f9fd;border:1px solid #d5ddec;border-radius:9px;padding:11px 12px;outline:none;transition:border .15s,box-shadow .15s}
-input::placeholder,textarea::placeholder{color:#8b97b0}
-textarea{min-height:74px;resize:vertical}
-input:focus,textarea:focus{border-color:#14a8c8;box-shadow:0 0 0 3px rgba(20,168,200,.18);background:#fff}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.chip{font:inherit;font-size:14px;padding:11px 8px;border:1px solid #d5ddec;background:#fff;color:#13254a;border-radius:9px;cursor:pointer;transition:all .15s}
-.chip:hover{border-color:#14a8c8}
-.chip[aria-pressed=true]{background:#e6f7fb;border-color:#14a8c8;color:#0b7f99;font-weight:600}
-.err{color:#d02c2c;font-size:12px;margin-top:6px;display:none}
-.err.on{display:block}
-.stars{display:flex;justify-content:space-around;padding:4px 4px 0}
-.star{background:none;border:0;cursor:pointer;padding:6px;line-height:0}
-.star svg{width:30px;height:30px;fill:#cdd6e6;transition:transform .12s,fill .12s}
-.star.on svg{fill:#fbbf24}
-.star:hover svg{transform:scale(1.12)}
-.rate{text-align:center;font-size:12px;color:#6a7a99;margin-top:4px;min-height:18px}
-button.send{width:100%;font:inherit;font-weight:700;font-size:15px;color:#fff;background:#14a8c8;border:0;border-radius:10px;padding:14px;cursor:pointer;transition:background .15s}
-button.send:hover{background:#0f95b3}
-button.send:disabled{opacity:.6;cursor:default}
-.foot{text-align:center;font-size:11px;color:#6a7a99;margin:18px 12px 28px}
-.done{text-align:center;padding:18px 6px 8px;display:none}
-.done .tick{width:62px;height:62px;border-radius:50%;background:#e6f7fb;display:grid;place-items:center;margin:0 auto 14px}
-.done h2{font-size:20px;margin-bottom:6px}
-.done p{font-size:14px;color:#4a5b7d;margin-bottom:18px}
-.focus:focus-visible{outline:3px solid #14a8c8;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+:root{--blue:#2563eb;--navy:#1e3a8a;--cyan:#06b6d4;--orange:#f97316;--red:#ef4444;--purple:#8b5cf6;--green:#22c55e;--ink:#172554;--soft:#64748b;--line:#dbe5f5}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{overflow-x:clip}
+body{font:15px/1.5 Poppins,system-ui,sans-serif;color:var(--ink);background:#f3f7ff;min-height:100vh;-webkit-font-smoothing:antialiased;position:relative}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.bgfx{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55}
+.bgfx .g1{width:420px;height:420px;background:#93c5fd;left:-160px;top:380px}
+.bgfx .g2{width:340px;height:340px;background:#fdba74;right:-140px;top:560px;opacity:.45}
+.bgfx .g3{width:360px;height:360px;background:#c4b5fd;left:-120px;bottom:-140px;opacity:.35}
+.bgfx b{position:absolute;border-radius:50%;border:3px solid #fff;box-shadow:0 4px 10px rgba(30,58,138,.18);animation:float 6s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-10px)}}
+
+.hero{text-align:center;padding:14px 18px 44px;background:#fff;border-radius:0 0 50% 50% / 0 0 34px 34px;box-shadow:0 10px 30px rgba(37,99,235,.08);position:relative}
+.hero>*{max-width:520px;margin-left:auto;margin-right:auto}
+.logo{width:min(250px,66vw);height:auto;display:block;margin:0 auto 2px;-webkit-mask-image:radial-gradient(ellipse 56% 56% at 50% 50%,#000 80%,transparent 100%);mask-image:radial-gradient(ellipse 56% 56% at 50% 50%,#000 80%,transparent 100%)}
+.hero h1{font:900 clamp(20px,5.6vw,27px)/1.12 Montserrat,sans-serif;color:var(--navy);letter-spacing:-.3px;text-wrap:balance}
+.hero .iot{font:700 clamp(15px,4.2vw,18px)/1.25 Fredoka,sans-serif;color:var(--orange);margin-top:6px}
+.hero .hi{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:8px 16px;background:linear-gradient(90deg,#eff6ff,#fff7ed);border-radius:999px;font-size:12.5px;line-height:1.35;color:var(--navy);text-align:left}
+.hero .hi svg{flex:none}
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true">
+  <i class="g1"></i><i class="g2"></i><i class="g3"></i>
+  <b style="width:16px;height:16px;background:var(--red);left:5%;top:470px"></b>
+  <b style="width:13px;height:13px;background:var(--purple);right:5%;top:520px;animation-delay:-2s"></b>
+  <b style="width:15px;height:15px;background:var(--orange);right:4%;top:900px;animation-delay:-4s"></b>
+  <b style="width:12px;height:12px;background:var(--green);left:3%;top:1100px;animation-delay:-1s"></b>
+</div>
+
 <header class="hero">
-  <div class="logo"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.3 12.2l2.6 2.6 4.9-5.2"/></svg></div>
-  <h1>CeC CHED <span>Monitoring</span></h1>
-  <p>Thank you for trying our system! Tell us what you think.</p>
+  <img class="logo" alt="CeC Computer Studies CHED Monitoring logo" src="data:image/webp;base64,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">
+  <h1>CHED Requirements Monitoring Web Application</h1>
+  <p class="iot">with an IoT-Based LED Notification Panel</p>
+  <p class="hi">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#f97316" stroke-width="2.6" stroke-linecap="round"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1" fill="#f97316"/></svg>
+    Thank you for trying our system! Tell us what you think.
+  </p>
 </header>
 
-<main class="card">
+<style>
+.card{width:min(460px,calc(100% - 28px));margin:-26px auto 0;z-index:1;background:#fff;border-radius:22px;box-shadow:0 18px 44px rgba(30,58,138,.14),0 2px 6px rgba(30,58,138,.06);padding:0 20px 20px;overflow:hidden;position:relative}
+.strip{display:flex;height:6px;margin:0 -20px}
+.strip span{flex:1}
+.prog{display:flex;align-items:center;gap:10px;padding:16px 0 6px;font:600 12px Poppins,sans-serif;color:var(--soft)}
+.bar{flex:1;height:9px;border-radius:9px;background:#e6eefb;overflow:hidden}
+.bar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#22c55e,#4ade80);transition:width .35s ease}
+.q{display:grid;grid-template-columns:30px 1fr;gap:0 10px;padding:14px 0;border-bottom:1px dashed var(--line)}
+.q:last-of-type{border-bottom:0}
+.dot{width:26px;height:26px;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(30,58,138,.22);display:grid;place-items:center;margin-top:1px;transition:background .25s,transform .25s}
+.dot svg{opacity:0;transform:scale(.4);transition:all .25s}
+.q.ok .dot{background:var(--green)!important;transform:scale(1.06)}
+.q.ok .dot svg{opacity:1;transform:none}
+.lbl{display:block;font:600 14.5px/1.35 Poppins,sans-serif;color:var(--ink);margin-bottom:9px}
+.lbl small{font-weight:400;color:var(--soft);font-size:12px}
+.lbl em{font-style:normal;color:var(--red)}
+input,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#f6f9ff;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;outline:none;transition:border .15s,box-shadow .15s,background .15s}
+input::placeholder,textarea::placeholder{color:#94a3b8}
+textarea{min-height:78px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--blue);background:#fff;box-shadow:0 0 0 4px rgba(37,99,235,.14)}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{display:flex;align-items:center;gap:9px;font:500 14.5px Poppins,sans-serif;min-height:46px;padding:10px 12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;cursor:pointer;transition:all .15s;text-align:left}
+.chip i{width:12px;height:12px;border-radius:50%;flex:none;box-shadow:0 0 0 3px rgba(0,0,0,.04)}
+.chip:hover{border-color:#93c5fd;background:#f6f9ff}
+.chip[aria-pressed=true]{border-color:var(--blue);background:linear-gradient(135deg,#eff6ff,#ecfeff);color:var(--navy);font-weight:600;box-shadow:0 4px 12px rgba(37,99,235,.15)}
+.stars{display:flex;justify-content:space-between;max-width:330px}
+.star{background:none;border:0;cursor:pointer;padding:4px;line-height:0;border-radius:10px}
+.star svg{width:40px;height:40px;fill:#e2e8f0;stroke:#cbd5e1;stroke-width:.6;transition:transform .15s,fill .15s}
+.star.on svg{fill:url(#sg);stroke:#ea580c}
+.star:hover svg{transform:scale(1.15) rotate(-6deg)}
+.rate{font:600 13px Fredoka,sans-serif;color:var(--soft);margin-top:4px;min-height:18px;letter-spacing:.2px}
+.rate.on{color:var(--orange)}
+.err{color:var(--red);font-size:12.5px;margin-top:7px;display:none}
+.err.on{display:block}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:700 16px Fredoka,sans-serif;letter-spacing:.3px;color:#fff;background:linear-gradient(100deg,#2563eb 0%,#0ea5e9 60%,#06b6d4 100%);border:0;border-radius:14px;padding:15px;margin-top:8px;cursor:pointer;box-shadow:0 10px 22px rgba(37,99,235,.32);transition:transform .15s,box-shadow .15s}
+.send:hover{transform:translateY(-1px);box-shadow:0 14px 26px rgba(37,99,235,.38)}
+.send:active{transform:none}
+.send:disabled{opacity:.65;cursor:default;transform:none}
+.send svg{flex:none}
+.focus:focus-visible,.chip:focus-visible,.send:focus-visible{outline:3px solid var(--orange);outline-offset:2px}
+</style>
+
+<main class="card" id="card">
+  <div class="strip" aria-hidden="true"><span style="background:var(--red)"></span><span style="background:var(--purple)"></span><span style="background:var(--orange)"></span><span style="background:var(--green)"></span><span style="background:var(--blue)"></span></div>
+
   <form id="fb" novalidate>
-    <div class="f">
-      <label for="name">Name <small>(optional)</small></label>
-      <input id="name" autocomplete="name" placeholder="Your name" maxlength="100">
-    </div>
+    <div class="prog"><span>Your feedback</span><div class="bar"><i id="barFill"></i></div><span id="progTxt">0/6</span></div>
 
-    <div class="f">
-      <span class="lbl">I am a...</span>
-      <div class="chips" role="group" aria-label="I am a">
-        <button type="button" class="chip" aria-pressed="false">Student</button>
-        <button type="button" class="chip" aria-pressed="false">Teacher</button>
-        <button type="button" class="chip" aria-pressed="false">Visitor</button>
-        <button type="button" class="chip" aria-pressed="false">Other</button>
+    <div class="q" data-q="name">
+      <span class="dot" style="background:var(--red)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <label class="lbl" for="name">Name <small>(optional)</small></label>
+        <input id="name" autocomplete="name" placeholder="Your name" maxlength="100">
       </div>
-      <div class="err" id="roleErr">Please choose one.</div>
     </div>
 
-    <div class="f">
-      <span class="lbl">How would you rate our system?</span>
-      <div class="stars" role="radiogroup" aria-label="Rating"></div>
-      <div class="rate" id="rateTxt">Tap a star</div>
-      <div class="err" id="rateErr" style="text-align:center">Please give a rating.</div>
+    <div class="q" data-q="role">
+      <span class="dot" style="background:var(--purple)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <span class="lbl">I am a... <em>*</em></span>
+        <div class="chips" role="group" aria-label="I am a">
+          <button type="button" class="chip" aria-pressed="false"><i style="background:var(--blue)"></i>Student</button>
+          <button type="button" class="chip" aria-pressed="false"><i style="background:var(--purple)"></i>Teacher</button>
+          <button type="button" class="chip" aria-pressed="false"><i style="background:var(--orange)"></i>Visitor</button>
+          <button type="button" class="chip" aria-pressed="false"><i style="background:var(--green)"></i>Other</button>
+        </div>
+        <div class="err" id="roleErr">Please choose one.</div>
+      </div>
     </div>
 
-    <div class="f">
-      <label for="liked">What did you like about our system?</label>
-      <textarea id="liked" placeholder="e.g. Seeing which requirements are complied was easy" maxlength="1500"></textarea>
+    <div class="q" data-q="rating">
+      <span class="dot" style="background:var(--orange)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <span class="lbl">How would you rate our system? <em>*</em></span>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbbf24"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs></svg>
+        <div class="stars" role="radiogroup" aria-label="Rating"></div>
+        <div class="rate" id="rateTxt">Tap a star</div>
+        <div class="err" id="rateErr">Please give a rating.</div>
+      </div>
     </div>
 
-    <div class="f">
-      <label for="sugg">Suggestions to make it better</label>
-      <textarea id="sugg" placeholder="Anything we can improve" maxlength="1500"></textarea>
+    <div class="q" data-q="liked">
+      <span class="dot" style="background:var(--blue)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <label class="lbl" for="liked">What did you like about our system?</label>
+        <textarea id="liked" placeholder="e.g. The LED panel shows what is complied" maxlength="1500"></textarea>
+      </div>
     </div>
 
-    <div class="f">
-      <label for="email">Email <small>(optional, if you want a reply)</small></label>
-      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="150">
-      <div class="err" id="mailErr">Please enter a valid email, or leave it blank.</div>
+    <div class="q" data-q="sugg">
+      <span class="dot" style="background:var(--cyan)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <label class="lbl" for="sugg">Suggestions to make it better</label>
+        <textarea id="sugg" placeholder="Anything we can improve or add" maxlength="1500"></textarea>
+      </div>
     </div>
 
-    <button class="send" id="send" type="submit">Send Feedback</button>
+    <div class="q" data-q="email">
+      <span class="dot" style="background:#ec4899"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+      <div>
+        <label class="lbl" for="email">Email <small>(optional, if you want a reply)</small></label>
+        <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" maxlength="150">
+        <div class="err" id="mailErr">Please enter a valid email, or leave it blank.</div>
+      </div>
+    </div>
+
+    <button class="send" id="send" type="submit">
+      <span id="sendTxt">Send Feedback</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+    </button>
     <div class="err" id="sendErr" style="text-align:center">Something went wrong. Check your internet and try again.</div>
   </form>
 
-  <div class="done" id="done">
-    <div class="tick"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#14a8c8" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <style>
+  .done{text-align:center;padding:30px 4px 6px;display:none}
+  .done .big{width:86px;height:86px;border-radius:50%;margin:0 auto 16px;display:grid;place-items:center;background:var(--green);border:5px solid #fff;box-shadow:0 0 0 8px rgba(34,197,94,.16),0 12px 26px rgba(34,197,94,.35);animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes pop{from{transform:scale(.3);opacity:0}}
+  .done h2{font:700 26px Fredoka,sans-serif;color:var(--navy)}
+  .done p{font-size:14.5px;color:var(--soft);margin:6px 0 4px}
+  .done .stars-got{font:600 15px Fredoka,sans-serif;color:var(--orange);margin-bottom:18px}
+  .done .again{background:#fff;color:var(--blue);border:1.5px solid #bfdbfe;box-shadow:none}
+  </style>
+  <div class="done" id="done" aria-live="polite">
+    <div class="big"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
     <h2>Thank you!</h2>
     <p>Your feedback helps Team JRNexis make our system even better.</p>
-    <button class="send" id="again" type="button">Send another response</button>
+    <div class="stars-got" id="gotTxt"></div>
+    <button class="send again" id="again" type="button">Send another response</button>
   </div>
 </main>
 
-<p class="foot">CHED Requirements Monitoring · Team JRNexis · Cristal e-College · Computer Studies</p>
+<style>
+.foot{text-align:center;font-size:12px;color:var(--soft);margin:22px 16px 30px;line-height:1.7}
+.foot b{font-family:Fredoka,sans-serif;font-weight:600;color:var(--blue)}
+.foot span{color:var(--orange)}
+</style>
+<p class="foot"><b>CeC Computer Studies</b> <span>·</span> Team JRNexis <span>·</span> Cristal e-College</p>
 
 <script>
 {
   const FORM_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSciT_hAinuends8jWX2hCjUQENcyTNmNfLUUJJGwJv6F4zEng/formResponse';
-  const words = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent'];
+  const words = ['', 'Poor', 'Fair', 'Good', 'Very good', 'Excellent!'];
   const starPath = 'M12 2.6l2.9 6 6.6.8-4.9 4.6 1.3 6.5L12 17.3l-5.9 3.2 1.3-6.5L2.5 9.4l6.6-.8z';
+  const $ = id => document.getElementById(id);
   const starsBox = document.querySelector('.stars');
   let rating = 0, role = '';
 
@@ -122,11 +203,30 @@ button.send:disabled{opacity:.6;cursor:default}
   ).join('');
   const stars = [...starsBox.children];
   const paint = n => stars.forEach((s,i) => { s.classList.toggle('on', i < n); s.setAttribute('aria-checked', i+1 === rating); });
+
+  const qs = [...document.querySelectorAll('.q')];
+  const filled = {
+    name: () => $('name').value.trim() !== '',
+    role: () => role !== '',
+    rating: () => rating > 0,
+    liked: () => $('liked').value.trim() !== '',
+    sugg: () => $('sugg').value.trim() !== '',
+    email: () => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($('email').value.trim())
+  };
+  const update = () => {
+    let n = 0;
+    qs.forEach(q => { const ok = filled[q.dataset.q](); q.classList.toggle('ok', ok); if (ok) n++; });
+    $('barFill').style.width = (n / qs.length * 100) + '%';
+    $('progTxt').textContent = n + '/' + qs.length;
+  };
+
   stars.forEach(s => {
     s.addEventListener('click', () => {
       rating = +s.dataset.n; paint(rating);
-      document.getElementById('rateTxt').textContent = rating + ' / 5 · ' + words[rating];
-      document.getElementById('rateErr').classList.remove('on');
+      $('rateTxt').textContent = rating + ' / 5 · ' + words[rating];
+      $('rateTxt').classList.add('on');
+      $('rateErr').classList.remove('on');
+      update();
     });
     s.addEventListener('mouseenter', () => paint(+s.dataset.n));
   });
@@ -134,14 +234,14 @@ button.send:disabled{opacity:.6;cursor:default}
 
   const chips = [...document.querySelectorAll('.chip')];
   chips.forEach(c => c.addEventListener('click', () => {
-    role = c.textContent;
+    role = c.textContent.trim();
     chips.forEach(x => x.setAttribute('aria-pressed', x === c));
-    document.getElementById('roleErr').classList.remove('on');
+    $('roleErr').classList.remove('on');
+    update();
   }));
+  ['name','liked','sugg','email'].forEach(id => $(id).addEventListener('input', update));
 
-  const $ = id => document.getElementById(id);
   const form = $('fb'), send = $('send');
-
   form.addEventListener('submit', e => {
     e.preventDefault();
     const email = $('email').value.trim();
@@ -150,9 +250,13 @@ button.send:disabled{opacity:.6;cursor:default}
     $('rateErr').classList.toggle('on', !rating);
     $('mailErr').classList.toggle('on', !okMail);
     $('sendErr').classList.remove('on');
-    if (!role || !rating || !okMail) return;
+    if (!role || !rating || !okMail) {
+      const first = document.querySelector('.err.on');
+      if (first) first.closest('.q').scrollIntoView({behavior: 'smooth', block: 'center'});
+      return;
+    }
 
-    send.disabled = true; send.textContent = 'Sending…';
+    send.disabled = true; $('sendTxt').textContent = 'Sending…';
     const body = new URLSearchParams();
     body.append('entry.1490920797', $('name').value.trim());
     body.append('entry.935171600', role);
@@ -161,16 +265,23 @@ button.send:disabled{opacity:.6;cursor:default}
     body.append('entry.1334719452', $('sugg').value.trim());
     if (email) body.append('entry.1215127952', email);
     fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: body })
-      .then(() => { form.style.display = 'none'; $('done').style.display = 'block'; window.scrollTo(0, 0); })
-      .catch(() => { send.disabled = false; send.textContent = 'Send Feedback'; $('sendErr').classList.add('on'); });
+      .then(() => {
+        const nm = $('name').value.trim().split(' ')[0];
+        $('done').querySelector('h2').textContent = nm ? 'Thank you, ' + nm + '!' : 'Thank you!';
+        $('gotTxt').textContent = '★'.repeat(rating) + '  You rated us ' + rating + ' / 5';
+        form.style.display = 'none'; $('done').style.display = 'block';
+        $('card').scrollIntoView({behavior: 'smooth', block: 'start'});
+      })
+      .catch(() => { send.disabled = false; $('sendTxt').textContent = 'Send Feedback'; $('sendErr').classList.add('on'); });
   });
 
   $('again').addEventListener('click', () => {
     form.reset(); rating = 0; role = ''; paint(0);
     chips.forEach(x => x.setAttribute('aria-pressed', 'false'));
-    $('rateTxt').textContent = 'Tap a star';
-    send.disabled = false; send.textContent = 'Send Feedback';
+    $('rateTxt').textContent = 'Tap a star'; $('rateTxt').classList.remove('on');
+    send.disabled = false; $('sendTxt').textContent = 'Send Feedback';
     $('done').style.display = 'none'; form.style.display = 'block';
+    update();
   });
 }
 </script>
